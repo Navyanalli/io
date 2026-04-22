@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navya Nalli — Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Navya Nalli — MSc Data Science student at the University of Hertfordshire. Machine learning, data analysis, and data visualisation projects.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #141414;
+  --paper: #f5f1ea;
+  --paper-2: #efe9dd;
+  --accent: #b4513c;
+  --accent-2: #1f3b2d;
+  --muted: #6b6558;
+  --line: #d6cfc0;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Instrument Sans', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: multiply;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ============ NAVIGATION ============ */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(245, 241, 234, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  padding: 20px 0;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+/* ============ HERO ============ */
+.hero {
+  padding: 120px 0 100px;
+  position: relative;
+}
+
+.hero-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-meta::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+  font-variation-settings: "opsz" 120;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.hero-sub {
+  max-width: 640px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 48px;
+  font-weight: 400;
+}
+
+.hero-sub strong {
+  font-weight: 600;
+  background: linear-gradient(180deg, transparent 60%, rgba(180, 81, 60, 0.25) 60%);
+  padding: 0 2px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn svg { width: 16px; height: 16px; }
+
+/* Decorative elements */
+.deco-circle {
+  position: absolute;
+  top: 140px;
+  right: 40px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent) 0%, transparent 70%);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: float 12s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 20px) scale(1.05); }
+}
+
+/* ============ STATS STRIP ============ */
+.stats {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 40px 0;
+  background: var(--paper-2);
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.stat-item {
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ============ SECTION HEADERS ============ */
+section { padding: 120px 0; position: relative; }
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--muted);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 60px;
+  max-width: 900px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+
+.about-text p:first-of-type::first-letter {
+  font-family: var(--serif);
+  font-size: 68px;
+  font-weight: 500;
+  float: left;
+  line-height: 0.9;
+  padding-right: 10px;
+  padding-top: 4px;
+  color: var(--accent);
+}
+
+.about-sidebar {
+  padding: 40px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  position: sticky;
+  top: 100px;
+}
+
+.about-sidebar h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-section { margin-bottom: 32px; }
+.sidebar-section:last-child { margin-bottom: 0; }
+
+.skill-group {
+  margin-bottom: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.skill-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ============ PROJECTS ============ */
+.projects-section { background: var(--ink); color: var(--paper); }
+.projects-section .section-label { color: #888; }
+.projects-section .section-label::before { background: #555; }
+.projects-section .section-title em { color: #e8a99a; }
+
+.project {
+  border-top: 1px solid #2a2a2a;
+  padding: 60px 0;
+  display: grid;
+  grid-template-columns: 120px 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  transition: background 0.4s ease;
+  margin: 0 -32px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.project:hover { background: #1c1c1c; }
+.project:last-child { border-bottom: 1px solid #2a2a2a; }
+
+.project-number {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.project-head h3 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+}
+
+.project-category {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #e8a99a;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 20px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 100px;
+  color: #bbb;
+}
+
+.project-body p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #c9c5bc;
+  margin-bottom: 16px;
+}
+
+.project-body strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.project-highlights {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.project-highlights li {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #c9c5bc;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.project-highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+/* ============ EXPERIENCE ============ */
+.exp-grid {
+  display: grid;
+  gap: 0;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 60px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+
+.exp-item:last-child { border-bottom: 1px solid var(--line); }
+
+.exp-date {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  padding-top: 6px;
+}
+
+.exp-content h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.exp-company {
+  font-size: 15px;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.exp-content p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ============ CERTIFICATIONS ============ */
+.certs-section { background: var(--paper-2); }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cert-card {
+  padding: 32px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(20, 20, 20, 0.08);
+}
+
+.cert-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.cert-card h4 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.cert-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ============ CONTACT ============ */
+.contact-section {
+  padding: 140px 0;
+  background: var(--accent-2);
+  color: var(--paper);
+}
+
+.contact-section .section-label { color: #9fb8a7; }
+.contact-section .section-label::before { background: #9fb8a7; }
+
+.contact-inner {
+  text-align: left;
+  max-width: 900px;
+}
+
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin-bottom: 50px;
+}
+
+.contact-title em {
+  font-style: italic;
+  color: #e8a99a;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 60px;
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 40px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  color: var(--paper);
+  text-decoration: none;
+  align-items: center;
+  transition: padding 0.3s ease;
+}
+
+.contact-link:last-child { border-bottom: 1px solid rgba(255,255,255,0.15); }
+.contact-link:hover { padding-left: 20px; }
+
+.contact-link-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #9fb8a7;
+}
+
+.contact-link-value {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.contact-link-arrow {
+  font-family: var(--mono);
+  color: #e8a99a;
+  transition: transform 0.3s ease;
+}
+
+.contact-link:hover .contact-link-arrow { transform: translateX(8px); }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--ink);
+  color: #888;
+  padding: 40px 0;
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-inner .logo { color: var(--paper); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .container { padding: 0 20px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 13px; }
+  .hero { padding: 80px 0 60px; }
+  .deco-circle { width: 180px; height: 180px; top: 80px; right: -40px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  section { padding: 80px 0; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-sidebar { position: static; }
+  .project {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 0;
+    margin: 0 -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .project-number { font-size: 36px; }
+  .exp-item { grid-template-columns: 1fr; gap: 12px; }
+  .certs-grid { grid-template-columns: 1fr; }
+  .contact-link { grid-template-columns: 1fr; gap: 4px; padding: 20px 0; }
+  .contact-link-value { font-size: 20px; }
+  .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+}
+
+/* ============ ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Navya <span>Nalli</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="deco-circle"></div>
+  <div class="container">
+    <div class="hero-meta">MSc Data Science · Hatfield, UK · Seeking Placement 2026</div>
+    <h1>
+      Turning data into<br>
+      <em>decisions</em> that matter.
+    </h1>
+    <p class="hero-sub">
+      I'm a Master's student at the University of Hertfordshire building <strong>machine learning models</strong>, analysing <strong>large datasets</strong>, and translating findings into clear insights for real-world use. Currently looking for a <strong>12-month industrial placement</strong> starting Summer 2026.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">
+        View projects
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="mailto:navyanalli9@gmail.com" class="btn btn-ghost">
+        Get in touch
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-label">Degree</div>
+        <div class="stat-value">MSc Data Science</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Available</div>
+        <div class="stat-value">May–Sep 2026</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Duration</div>
+        <div class="stat-value">12 months</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Location</div>
+        <div class="stat-value">UK-wide</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">A curious analyst, a <em>careful</em> engineer.</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>My route into data science wasn't linear. I studied Electrical & Electronics Engineering in India, then spent over a year as an Associate Software Developer at Qualizeal, where I worked on automation scripts, validation systems, and root-cause analysis on data discrepancies.</p>
+        <p>That work taught me something important: the most useful skill isn't knowing the flashiest model — it's knowing whether the data you're feeding it can be trusted. Clean data, careful validation, clear communication. Those habits now sit at the core of how I approach every project.</p>
+        <p>I'm now pursuing my MSc Data Science at the University of Hertfordshire, studying machine learning, deep learning, big data analytics, and statistical methods. I'm looking for a placement where I can apply these skills to real-world problems — particularly in AI, tech, or any environment where data shapes decisions.</p>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="sidebar-section">
+          <h3>Technical Toolkit</h3>
+          <div class="skill-group">
+            <span class="skill-label">Languages</span>
+            Python, SQL
+          </div>
+          <div class="skill-group">
+            <span class="skill-label">ML & Data</span>
+            Scikit-learn, TensorFlow/Keras, Pandas, NumPy
+          </div>
+          <div class="skill-group">
+            <span class="skill-label">Visualisation</span>
+            Power BI, Tableau, Matplotlib, Seaborn
+          </div>
+          <div class="skill-group">
+            <span class="skill-label">Tools</span>
+            Jupyter, Git, Excel, UiPath, AWS concepts
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Focus Areas</h3>
+          <div class="skill-group">Machine learning workflows</div>
+          <div class="skill-group">Exploratory data analysis</div>
+          <div class="skill-group">Dashboards & reporting</div>
+          <div class="skill-group">Data validation & quality</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="container">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">Four projects, four <em>lessons</em>.</h2>
+
+    <!-- PROJECT 1 -->
+    <article class="project">
+      <div class="project-number">01</div>
+      <div class="project-head">
+        <div class="project-category">Deep Learning · University Project</div>
+        <h3>Image Classification with Convolutional Neural Networks</h3>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">CNN</span>
+          <span class="tag">Image Preprocessing</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p><strong>Goal:</strong> Understand how convolutional architectures learn visual features, and build a working classifier from scratch.</p>
+        <ul class="project-highlights">
+          <li>Designed and implemented CNN architectures in Python to classify image datasets.</li>
+          <li>Preprocessed data with normalisation, resizing, and augmentation to improve model generalisation.</li>
+          <li>Ran structured experiments across configurations, tuning hyperparameters to optimise accuracy.</li>
+          <li>Documented the full workflow — from data prep to evaluation metrics — in a research-style technical report.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="project">
+      <div class="project-number">02</div>
+      <div class="project-head">
+        <div class="project-category">Applied ML · LLM Evaluation</div>
+        <h3>LLM-Based HR Support Assistant</h3>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">LLMs</span>
+          <span class="tag">Evaluation Metrics</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p><strong>Goal:</strong> Build and validate an LLM-based assistant capable of resolving HR queries accurately and consistently.</p>
+        <ul class="project-highlights">
+          <li>Processed and structured large text datasets for intelligent query resolution.</li>
+          <li>Designed validation mechanisms to measure and improve response accuracy.</li>
+          <li>Ran iterative testing cycles using evaluation metrics to benchmark performance.</li>
+          <li>Learned that, for language models, evaluation design matters as much as model choice.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="project">
+      <div class="project-number">03</div>
+      <div class="project-head">
+        <div class="project-category">Data Engineering · Industry Project</div>
+        <h3>Financial Reconciliation Automation</h3>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Data Validation</span>
+          <span class="tag">Automation</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p><strong>Goal:</strong> Replace manual reconciliation with automated, auditable checks over large financial datasets.</p>
+        <ul class="project-highlights">
+          <li>Analysed large reconciliation datasets to find inconsistencies and improve data reliability.</li>
+          <li>Built rule-based validation checks, cutting manual intervention significantly.</li>
+          <li>Strengthened understanding of scalable dataset handling relevant to cloud pipelines.</li>
+          <li>Key takeaway: automation is only as good as the rules behind it — design with edge cases in mind.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- PROJECT 4 -->
+    <article class="project">
+      <div class="project-number">04</div>
+      <div class="project-head">
+        <div class="project-category">Data Quality · Industry Project</div>
+        <h3>Cross-System Data Integrity Analysis</h3>
+        <div class="project-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Data Validation</span>
+          <span class="tag">Reporting</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p><strong>Goal:</strong> Ensure data consistency during a migration from legacy to replacement systems.</p>
+        <ul class="project-highlights">
+          <li>Validated data consistency and detected mismatches across systems.</li>
+          <li>Produced clear documentation to improve traceability and reproducibility.</li>
+          <li>Presented findings to technical and non-technical stakeholders in shared formats.</li>
+          <li>Reinforced a core lesson: great analysis means nothing if you can't explain it clearly.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">Education &amp; <em>experience</em>.</h2>
+
+    <div class="exp-grid">
+      <div class="exp-item">
+        <div class="exp-date">2025 — PRESENT</div>
+        <div class="exp-content">
+          <h3>MSc Data Science (with Placement Year)</h3>
+          <div class="exp-company">University of Hertfordshire, UK</div>
+          <p>Modules include Machine Learning, Data Mining, Neural Networks &amp; Deep Learning, Big Data Analytics, Statistical Methods, and Data Visualisation. Currently seeking a 12-month industrial placement as part of the accredited sandwich degree.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2023 — 2025</div>
+        <div class="exp-content">
+          <h3>Associate Software Developer</h3>
+          <div class="exp-company">Qualizeal</div>
+          <p>Worked with structured datasets supporting automation and validation systems. Performed root-cause analysis on data discrepancies and collaborated with cross-functional teams in Agile environments to improve system performance and reliability.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2022 — 2023</div>
+        <div class="exp-content">
+          <h3>Software Development Engineer in Test — Intern</h3>
+          <div class="exp-company">Qualizeal</div>
+          <p>Developed automation scripts for regression and integration testing, ensuring data reliability across enterprise systems and building a foundation in structured, analytical problem-solving.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2019 — 2023</div>
+        <div class="exp-content">
+          <h3>B.Tech Electrical &amp; Electronics Engineering</h3>
+          <div class="exp-company">Vishnu Institute of Technology, India</div>
+          <p>Four-year undergraduate degree covering foundational engineering, mathematics, and applied computing — the groundwork for a later pivot into data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section">
+  <div class="container">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Continual <em>learning</em>.</h2>
+
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">IBM</div>
+        <h4>Data Science Professional Certificate</h4>
+        <p>Comprehensive programme covering Python, SQL, machine learning, and applied data science workflows.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">QA</div>
+        <h4>ISTQB Certified Tester (CTFL)</h4>
+        <p>Foundation-level certification in software testing principles, techniques, and lifecycle practices.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">Ui</div>
+        <h4>UiPath RPA Developer Foundation</h4>
+        <p>Robotic Process Automation fundamentals — designing, building, and deploying automated workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label">Get in touch</div>
+      <h2 class="contact-title">Let's build<br>something <em>useful</em>.</h2>
+
+      <div class="contact-links">
+        <a href="mailto:navyanalli9@gmail.com" class="contact-link">
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">navyanalli9@gmail.com</div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a href="https://linkedin.com/in/navya-nalli-632179199" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">/in/navya-nalli</div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <a href="tel:+447584373700" class="contact-link">
+          <div class="contact-link-label">Phone</div>
+          <div class="contact-link-value">+44 7584 373700</div>
+          <div class="contact-link-arrow">→</div>
+        </a>
+        <div class="contact-link" style="cursor: default;">
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-value">Hatfield, United Kingdom</div>
+          <div class="contact-link-arrow" style="opacity: 0.3;">·</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="logo">Navya <span style="color: #e8a99a; font-style: italic;">Nalli</span></div>
+      <div>© 2026 · Built with care in Hatfield</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .project, .exp-item, .cert-card').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
